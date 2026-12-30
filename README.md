@@ -87,6 +87,7 @@ Once a reachable server is available (the Android-hosted world or the optional P
 
 - Enter the server's LAN IP and UDP port (usually 19132).
 - The first sign-in uses Microsoft's one-time device-code flow. The console shows the official sign-in URL and a temporary code. Enter it only on the Microsoft page; never paste it into chat, an issue, or this repository.
+- The probe identifies itself as the Android Bedrock client for authentication (`MinecraftAndroid`, Android device OS). The upstream 3.62.0 auth implementation maps that title to DeviceOS 1; this was checked against the exact dependency source rather than inferred from the generic API page.
 - Authentication cache is stored outside the project under the Windows user profile, not committed to Git.
 - This probe only authenticates, joins, listens for chat, and reports whether the bot spawned. It sends no movement, block, chat, or command actions.
 - Press Ctrl+C to disconnect.
