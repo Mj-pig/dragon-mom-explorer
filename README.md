@@ -20,6 +20,17 @@ It performs **only a status ping**. It does not authenticate, join a world, read
 npm install
 ```
 
+### Easiest option on Windows
+
+1. Download the repository branch as a ZIP and extract it.
+2. Double-click `run-probe-windows.cmd`.
+3. Enter the phone's LAN IP address when prompted. Press Enter to use UDP port `19132`.
+4. The first run installs dependencies automatically; keep the window open until the result appears.
+
+The launcher checks for Node.js 24 or newer and only runs the status probe. It does not request Microsoft/Xbox credentials.
+
+To find the phone IP, open the connected Wi-Fi network's details in Android Settings and look for **IP address**. Menu names vary by phone.
+
 ### Run
 
 Find the Android device's LAN IP address in its network settings.
