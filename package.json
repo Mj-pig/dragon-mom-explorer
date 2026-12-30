@@ -1,0 +1,16 @@
+{
+  "name": "dragon-mom-explorer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dragon Mom's Bedrock companion experiments",
+  "type": "commonjs",
+  "scripts": {
+    "probe": "node src/probe.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "bedrock-protocol": "^3.62.0"
+  }
+}
