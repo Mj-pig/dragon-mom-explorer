@@ -81,6 +81,18 @@ Android backup instructions: https://help.minecraft.net/hc/en-us/articles/268830
 
 This is a fallback plan, not a claim that BDS or a bot has already been installed or tested on your PC.
 
+### Read-only authenticated join test
+
+Once a reachable server is available (the Android-hosted world or the optional PC BDS), run `join-probe-windows.cmd` from the extracted project folder.
+
+- Enter the server's LAN IP and UDP port (usually 19132).
+- The first sign-in uses Microsoft's one-time device-code flow. The console shows the official sign-in URL and a temporary code. Enter it only on the Microsoft page; never paste it into chat, an issue, or this repository.
+- Authentication cache is stored outside the project under the Windows user profile, not committed to Git.
+- This probe only authenticates, joins, listens for chat, and reports whether the bot spawned. It sends no movement, block, chat, or command actions.
+- Press Ctrl+C to disconnect.
+
+Use an account that is allowed to join the server. This is an experimental client, not a guarantee that every Microsoft account or server configuration will work.
+
 ### Optional Windows preparation helper for the matching BDS version
 
 The version history lists Windows Bedrock Dedicated Server **1.26.70.3**, matching the Android client version recorded for this project. The versioned archive is hosted on the official Minecraft download domain:
