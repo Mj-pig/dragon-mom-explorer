@@ -81,6 +81,16 @@ Android backup instructions: https://help.minecraft.net/hc/en-us/articles/268830
 
 This is a fallback plan, not a claim that BDS or a bot has already been installed or tested on your PC.
 
+### Optional Windows preparation helper for the matching BDS version
+
+The version history lists Windows Bedrock Dedicated Server **1.26.70.3**, matching the Android client version recorded for this project. The versioned archive is hosted on the official Minecraft download domain:
+
+https://www.minecraft.net/bedrockdedicatedserver/bin-win/bedrock-server-1.26.70.3.zip
+
+If the phone-hosted LAN probe fails and we decide to use BDS, run `prepare-bds-windows.cmd`. It downloads and extracts the archive into a new versioned folder. It does **not** start the server, accept the EULA, import a world, or change anything on the phone.
+
+Before starting the server, read the included EULA and only set `eula=true` if you agree. We will separately verify a backup of the phone world before importing any copy. Keep the original phone world untouched.
+
 ### Compatibility basis
 
 The upstream `bedrock-protocol` project lists Bedrock 1.26.70 support. Protocol support alone does not guarantee every host topology is compatible.
