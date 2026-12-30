@@ -1,0 +1,70 @@
+const bedrock = require('bedrock-protocol')
+const path = require('path')
+
+const host = process.env.MC_HOST
+const port = Number(process.env.MC_PORT || 19132)
+
+if (!host) {
+  console.error('[ERROR] Set MC_HOST to the server LAN IP before running this probe.')
+  process.exit(1)
+}
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  console.error('[ERROR] MC_PORT must be a valid UDP port.')
+  process.exit(1)
+}
+
+const cacheRoot = process.env.LOCALAPPDATA || process.env.USERPROFILE || process.cwd()
+const profilesFolder = path.join(cacheRoot, 'DragonMomBedrockProbe', 'AuthCache')
+
+console.log('')
+console.log('Dragon Mom - read-only Bedrock join probe')
+console.log('Target:', host + ':' + port)
+console.log('This test only authenticates, joins, observes chat, and reports spawn.')
+console.log('It does not move, break/place blocks, send chat, or run commands.')
+console.log('')
+
+const client = bedrock.createClient({
+  host,
+  port,
+  username: 'dragon-mom-readonly-probe',
+  profilesFolder,
+  authTitle: bedrock.title.MinecraftAndroid,
+  deviceType: 'Android',
+  deviceOS: 1,
+  flow: 'live',
+  onMsaCode: (data) => {
+    console.log('')
+    console.log('Microsoft sign-in is required.')
+    console.log('Open:', data.verification_uri || 'https://www.microsoft.com/link')
+    console.log('Enter this one-time code:', data.user_code)
+    console.log('Do not send this code or any password to anyone, including this chat.')
+    console.log('After approval, leave this window open.')
+    console.log('')
+  }
+})
+
+client.on('connect_allowed', () => console.log('[OK] Server protocol handshake accepted.'))
+client.on('join', () => console.log('[OK] Authenticated and joined the server.'))
+client.on('spawn', () => console.log('[OK] Spawned into the world. Read-only observation is active.'))
+client.on('text', (packet) => {
+  if (packet && packet.message) {
+    const sender = packet.source_name || 'Server'
+    console.log('[CHAT]', sender + ':', packet.message)
+  }
+})
+client.on('kick', (reason) => {
+  console.error('[KICK] Server rejected the connection:', reason)
+})
+client.on('error', (error) => {
+  console.error('[ERROR]', error && error.message ? error.message : String(error))
+})
+client.on('close', () => {
+  console.log('[INFO] Connection closed.')
+  process.exitCode = 0
+})
+
+process.on('SIGINT', () => {
+  console.log('')
+  console.log('Disconnecting read-only probe...')
+  client.close()
+})
