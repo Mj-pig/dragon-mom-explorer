@@ -1,6 +1,31 @@
 const bedrock = require('bedrock-protocol')
 const path = require('path')
 
+// Safe diagnostic: expose only the Xbox Title endpoint's HTTP status and
+// non-secret error fields. Never print request headers, tokens, or payloads.
+const originalFetch = globalThis.fetch
+globalThis.fetch = async (input, init) => {
+  const url = typeof input === 'string' ? input : input && input.url
+  const response = await originalFetch(input, init)
+  if (url === 'https://title.auth.xboxlive.com/title/authenticate') {
+    console.error('[AUTH-DIAG] Xbox title endpoint HTTP status:', response.status)
+    if (!response.ok) {
+      try {
+        const body = await response.clone().json()
+        console.error('[AUTH-DIAG] Xbox title error details:', JSON.stringify({
+          Identity: body.Identity ?? null,
+          XErr: body.XErr ?? null,
+          Message: body.Message ?? null,
+          Redirect: body.Redirect ?? null
+        }))
+      } catch {
+        console.error('[AUTH-DIAG] Xbox title endpoint returned a non-JSON error body.')
+      }
+    }
+  }
+  return response
+}
+
 const host = process.env.MC_HOST
 const port = Number(process.env.MC_PORT || 19132)
 
