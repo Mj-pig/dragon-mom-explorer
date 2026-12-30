@@ -43,7 +43,11 @@ const client = bedrock.createClient({
   }
 })
 
-client.on('connect_allowed', () => console.log('[OK] Server protocol handshake accepted.'))
+client.on('connect_allowed', () => console.log('[INFO] Client initialized; beginning the server connection attempt.'))
+client.on('session', (profile) => {
+  console.log('[OK] Microsoft/Xbox authentication produced a Bedrock session.')
+  if (profile && profile.name) console.log('[INFO] Authenticated game profile:', profile.name)
+})
 client.on('join', () => console.log('[OK] Authenticated and joined the server.'))
 client.on('spawn', () => console.log('[OK] Spawned into the world. Read-only observation is active.'))
 client.on('text', (packet) => {
@@ -57,6 +61,14 @@ client.on('kick', (reason) => {
 })
 client.on('error', (error) => {
   console.error('[ERROR]', error && error.message ? error.message : String(error))
+  if (error && error.stack) console.error('[ERROR] Stack trace:\n' + error.stack)
+  if (error && (error.statusCode || error.status || error.code)) {
+    console.error('[ERROR] Diagnostic codes:', JSON.stringify({
+      statusCode: error.statusCode || null,
+      status: error.status || null,
+      code: error.code || null
+    }))
+  }
 })
 client.on('close', () => {
   console.log('[INFO] Connection closed.')
