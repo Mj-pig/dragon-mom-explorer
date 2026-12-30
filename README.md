@@ -62,6 +62,25 @@ If the phone-hosted world is not reachable, investigate a headless Bedrock Dedic
 
 A later milestone can test authenticated bot login and spawn. Never put Microsoft/Xbox passwords, access tokens, or recovery codes in this repository.
 
+### Fallback: a PC-hosted Bedrock Dedicated Server
+
+If the Android-hosted world does not answer the LAN probe, the next option is the free official Bedrock Dedicated Server (BDS). The Windows server runs separately from the Minecraft client; the Android phone can remain the device you play on.
+
+Official setup guide: https://learn.microsoft.com/en-us/minecraft/creator/documents/bedrockserver/getting-started?view=minecraft-bedrock-stable
+Official download: https://www.minecraft.net/en-us/download/server/bedrock
+
+Important checks before choosing this route:
+
+- The official guide supports Windows 10 (version 1703) or later and explains how another device joins using the PC's LAN IP and the default port 19132.
+- The guide says client and server protocol versions must match. Your Android client version should be checked against the exact BDS download before we install anything.
+- Existing Bedrock worlds can be copied into the BDS `worlds/` folder, then selected with `level-name` in `server.properties`.
+- **Android world backup depends on its storage setting.** Minecraft's official Android instructions say direct USB copying is available when the world's File Storage Location was set to **External**. The documented path is `Android/data/com.mojang.minecraftpe/files/games/com.mojang/minecraftWorlds`. If the world uses **Application** storage, Minecraft directs users to its Realms transfer instructions instead.
+- We will make a separate backup and never overwrite the original phone world. Do not change storage settings or move the only copy of a world as part of a test.
+
+Android backup instructions: https://help.minecraft.net/hc/en-us/articles/26883028637965-Save-a-Backup-of-Minecraft-Bedrock-Edition-Worlds-on-Android
+
+This is a fallback plan, not a claim that BDS or a bot has already been installed or tested on your PC.
+
 ### Compatibility basis
 
 The upstream `bedrock-protocol` project lists Bedrock 1.26.70 support. Protocol support alone does not guarantee every host topology is compatible.
