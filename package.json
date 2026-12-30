@@ -5,7 +5,8 @@
   "description": "Dragon Mom's Bedrock companion experiments",
   "type": "commonjs",
   "scripts": {
-    "probe": "node src/probe.js"
+    "probe": "node src/probe.js",
+    "join-probe": "node src/join-probe.js"
   },
   "engines": {
     "node": ">=24"
